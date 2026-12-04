@@ -1,0 +1,49 @@
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #f8f5ee;
+}
+
+.page-loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-loader__spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid #ded9cc;
+  border-top-color: #68744f;
+  border-radius: 50%;
+  animation: page-loader-spin 0.8s linear infinite;
+}
+
+.page-loader__brand {
+  margin: 18px 0 0;
+  color: #26332a;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  letter-spacing: 0.16em;
+}
+
+.page-loader__message {
+  margin: 7px 0 0;
+  color: #817d70;
+  font-size: 13px;
+}
+
+@keyframes page-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader__spinner {
+    animation-duration: 2s;
+  }
+}
