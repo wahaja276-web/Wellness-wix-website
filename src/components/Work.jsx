@@ -1,7 +1,7 @@
 import React from 'react';
 import Wellnessillustration from '../assets/images/Wellness illustration.png'
 import Welltion from '../assets/images/Welltion.png'
-import Wellnes from '../assets/images/Wellnes.png'
+import wellnes from '../assets/images/wellnes.png'
 import illustra from '../assets/images/illustra.png'
 
 const HowItWorksSection = () => {
@@ -43,7 +43,7 @@ const HowItWorksSection = () => {
       description: 'Begin your journey with thoughtful support along the way.',
      
       image:
-        Wellnes,
+        wellnes,
       visual: (
         <div className="relative flex h-full w-full items-center justify-center">
         
