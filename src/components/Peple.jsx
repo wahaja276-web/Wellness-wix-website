@@ -204,6 +204,24 @@ const TestimonialsSection = () => {
                     </p>
                   </div>
                 </div>
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-20 flex -translate-x-full flex-col justify-center bg-gradient-to-br from-[#354435] to-[#1f2821] p-7 text-left text-white transition-transform duration-1000 ease-out group-hover:translate-x-0 group-focus-within:translate-x-0 motion-reduce:transition-none"
+                >
+                  <span className="text-[10px] font-medium tracking-[0.2em] text-[#e2d3b8]">
+                    CLIENT STORY
+                  </span>
+                  <p className="mt-4 font-serif text-lg leading-relaxed sm:text-xl">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+                  <p className="mt-5 font-serif text-base font-medium">
+                    {item.name}
+                  </p>
+                  <p className="text-[10px] tracking-[0.16em] text-white/70 uppercase">
+                    {item.role}
+                  </p>
+                </div>
               </article>
             );
           })}

@@ -1,4 +1,4 @@
-import React from 'react';
+import { useState } from 'react';
 import servicePhotograph from '../assets/images/Service photograph.png';
 import A from '../assets/images/A.png';
 import BB from '../assets/images/BB.png';
@@ -10,6 +10,8 @@ import rriver from '../assets/images/rriver.png';
 import './Services.css';
 
 const ServicesSection = () => {
+  const [flippedService, setFlippedService] = useState(null);
+
   const services = [
     {
       number: '01',
@@ -52,56 +54,85 @@ const ServicesSection = () => {
   ];
 
   const renderServiceCards = (isDuplicate = false) =>
-    services.map((service) => (
+    services.map((service) => {
+      const isFlipped = flippedService === service.number;
+
+      return (
       <article
         key={`${isDuplicate ? 'duplicate-' : ''}${service.number}`}
-        className="services-card group flex flex-col overflow-hidden rounded-2xl border border-[#ece7dc] bg-white shadow-[0_6px_24px_rgba(37,44,34,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(37,44,34,0.08)]"
+        className={`services-card group${isFlipped ? ' is-flipped' : ''}`}
+        onMouseEnter={() => setFlippedService(service.number)}
+        onMouseLeave={() => setFlippedService(null)}
       >
-        <div className="h-36 w-full overflow-hidden sm:h-40">
-          <img
-            src={service.image}
-            alt={service.title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-
-        <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
-          <div>
-            <div className="flex items-center justify-between">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E6E8D9] p-1.5">
-                <img
-                  src={service.serviceIcon}
-                  alt=""
-                  aria-hidden="true"
-                  className="h-5 w-5 object-contain"
-                />
-              </span>
-              <span className="font-serif text-sm font-medium text-[#d8b37c]">
-                {service.number}
-              </span>
+        <div className="services-card__inner">
+          <div
+            className="services-card__face services-card__front"
+            aria-hidden={isFlipped}
+            inert={isFlipped}
+          >
+            <div className="h-36 w-full overflow-hidden sm:h-40">
+              <img
+                src={service.image}
+                alt={service.title}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
             </div>
 
-            <h3 className="mt-3.5 font-serif text-xl font-medium text-[#242b21]">
-              {service.title}
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#73786e]">
-              {service.description}
-            </p>
+            <div className="flex flex-1 flex-col justify-between p-4 pb-14 sm:p-5 sm:pb-14">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E6E8D9] p-1.5">
+                    <img
+                      src={service.serviceIcon}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-5 w-5 object-contain"
+                    />
+                  </span>
+                  <span className="font-serif text-sm font-medium text-[#d8b37c]">
+                    {service.number}
+                  </span>
+                </div>
+
+                <h3 className="mt-3.5 font-serif text-xl font-medium text-[#242b21]">
+                  {service.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#73786e]">
+                  {service.description}
+                </p>
+              </div>
+
+            </div>
           </div>
 
-          <div className="mt-4 flex justify-end">
+          <div
+            className="services-card__face services-card__back"
+            aria-hidden={!isFlipped}
+            inert={!isFlipped}
+          >
+            <img
+              src={service.serviceIcon}
+              alt=""
+              className="mb-5 h-12 w-12 rounded-full bg-white/10 p-3 object-contain"
+            />
+            <span className="text-xs tracking-[0.2em] text-[#e2d3b8]">
+              SERVICE {service.number}
+            </span>
+            <h3 className="mt-3 font-serif text-2xl">{service.title}</h3>
+            <p className="mt-3 max-w-[24ch] text-sm leading-relaxed text-white/80">
+              {service.description}
+            </p>
             <a
               href={service.href}
-              aria-label={`Explore ${service.title}`}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f4efe5] text-[#6d7367] transition-colors group-hover:bg-[#1f2821] group-hover:text-white"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-medium"
             >
+              Explore service
               <svg
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                className="h-4 w-4"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
                 strokeWidth="2"
-                aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
@@ -112,8 +143,20 @@ const ServicesSection = () => {
             </a>
           </div>
         </div>
+        <button
+          type="button"
+          className="services-card__toggle"
+          aria-label={isFlipped ? `Show ${service.title} card front` : `Show ${service.title} details`}
+          aria-pressed={isFlipped}
+          onClick={() =>
+            setFlippedService(isFlipped ? null : service.number)
+          }
+        >
+          {isFlipped ? 'Back' : 'Details'}
+        </button>
       </article>
-    ));
+      );
+    });
 
   return (
     <section

@@ -53,7 +53,7 @@ const Hero = () => {
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <a
               href="#services"
-              className="group inline-flex items-center gap-3 rounded-full  from-[#f3c485] to-[#e7a963] py-1.5 pr-1.5 pl-5 text-sm font-medium text-[#1e261f] shadow-md transition-all hover:brightness-105"
+              className="group inline-flex items-center gap-3 rounded-full border  border-white/50 hover:border-white/90  py-1.5 pr-1.5 pl-5 text-sm font-medium text-[white] shadow-md transition-all hover:brightness-105"
             >
               <span>Explore Our Approach</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1f2922] text-[#f7f2e8] transition-transform duration-200 group-hover:translate-x-0.5">

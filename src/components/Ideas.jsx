@@ -175,9 +175,21 @@ const JournalSection = () => {
                     alt={item.title}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-
-                  
-                  
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 flex translate-y-full flex-col justify-end bg-gradient-to-t from-[#1f2922]/95 via-[#1f2922]/75 to-transparent p-6 text-white transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0 motion-reduce:transition-none"
+                  >
+                    <span className="text-[10px] font-medium tracking-[0.2em] text-[#e2d3b8]">
+                      WELLNESS JOURNAL
+                    </span>
+                    <p className="mt-2 font-serif text-lg">{item.title}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-white/80">
+                      {item.description}
+                    </p>
+                    <span className="mt-4 text-xs font-medium">
+                      Read article
+                    </span>
+                  </div>
                 </div>
 
                 {/* Card Text Body */}

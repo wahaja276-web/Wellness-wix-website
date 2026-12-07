@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Header from "./components/layout/Header";
@@ -9,13 +9,8 @@ import Home from "./pages/Home";
 function App() {
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIsLoading(false), 900);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   if (isLoading) {
-    return <Loader />;
+    return <Loader onComplete={() => setIsLoading(false)} />;
   }
 
   return (

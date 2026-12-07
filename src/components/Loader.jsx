@@ -1,14 +1,67 @@
-import './Loader.css';
+import { useEffect, useState } from "react";
+import lotusMark from "../assets/images/Lotus mark.png";
 
-const Loader = () => (
-  <div className="page-loader" role="status" aria-live="polite">
-    <div className="page-loader__content">
-      <span className="page-loader__spinner" aria-hidden="true" />
-      <p className="page-loader__brand">LUMORA</p>
-      <p className="page-loader__message">A moment for well-being</p>
-      <span className="sr-only">Loading</span>
-    </div>
-  </div>
-);
+const Loader = ({ onComplete }) => {
+  const [progress, setProgress] = useState(1);
+
+  useEffect(() => {
+    let currentProgress = 1;
+    let completionTimer;
+
+    const progressTimer = window.setInterval(() => {
+      currentProgress += 1;
+      setProgress(currentProgress);
+
+      if (currentProgress >= 100) {
+        window.clearInterval(progressTimer);
+        completionTimer = window.setTimeout(onComplete, 350);
+      }
+    }, 18);
+
+    return () => {
+      window.clearInterval(progressTimer);
+      window.clearTimeout(completionTimer);
+    };
+  }, [onComplete]);
+
+  return (
+    <main
+      className="fixed inset-0 z-[9999] grid min-h-screen place-items-center bg-[#f8f5ee] px-6 text-[#26332a]"
+      role="status"
+      aria-live="polite"
+    >
+      <div className="flex w-full max-w-sm flex-col items-center text-center">
+        <div className="mb-8 grid size-40 place-items-center rounded-full bg-[black]/40 shadow-xl shadow-[#26332a]/15 opacity-100">
+          <img
+            src={lotusMark}
+            alt="Lumora lotus"
+            className="size-24 object-contain"
+          />
+        </div>
+        <p className="font-serif text-lg tracking-[0.2em]">LUMORA</p>
+        <p className="mt-2 text-sm text-[#817d70]">A moment for well-being</p>
+
+        <div className="mt-8 flex w-full items-center gap-4">
+          <div
+            className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#ded9cc]"
+            role="progressbar"
+            aria-label="Page loading progress"
+            aria-valuemin={1}
+            aria-valuemax={100}
+            aria-valuenow={progress}
+          >
+            <div
+              className="h-full rounded-full bg-[#68744f] transition-[width] duration-150 ease-out"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <span className="w-10 text-right text-sm tabular-nums text-[#68744f]">
+            {progress}%
+          </span>
+        </div>
+      </div>
+    </main>
+  );
+};
 
 export default Loader;

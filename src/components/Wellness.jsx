@@ -186,7 +186,7 @@ const WhyUsSection = () => {
           {cards.map((card) => (
             <article
               key={card.number}
-              className={`group flex w-full shrink-0 snap-center flex-col justify-between overflow-hidden rounded-3xl ${card.bgTint} border border-[#efe9dd] shadow-[0_6px_24px_rgba(35,42,32,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(35,42,32,0.08)] sm:w-auto`}
+              className={`group transform-gpu [transform-style:preserve-3d] flex w-full shrink-0 snap-center flex-col justify-between overflow-hidden rounded-3xl ${card.bgTint} border border-[#efe9dd] shadow-[0_6px_24px_rgba(35,42,32,0.04)] transition-[transform,box-shadow] duration-500 ease-out hover:[transform:perspective(1000px)_rotateX(4deg)_rotateY(-5deg)_translateY(-6px)] focus-within:[transform:perspective(1000px)_rotateX(4deg)_rotateY(-5deg)_translateY(-6px)] active:[transform:perspective(1000px)_rotateX(2deg)_rotateY(-2deg)] hover:shadow-[0_18px_36px_rgba(35,42,32,0.12)] focus-within:shadow-[0_18px_36px_rgba(35,42,32,0.12)] motion-reduce:transition-none motion-reduce:hover:transform-none motion-reduce:focus-within:transform-none sm:w-auto`}
             >
               <div>
                 {/* Top Botanical Artwork Area with Frosted Icon Box & Index Number */}

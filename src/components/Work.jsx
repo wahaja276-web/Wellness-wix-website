@@ -93,7 +93,11 @@ const HowItWorksSection = () => {
         {/* 4 Steps Grid with Curved Wave Connectors on Desktop */}
         <div className="relative mt-14 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
-            <div key={step.number} className="relative flex flex-col items-center">
+            <div
+              key={step.title}
+              tabIndex={0}
+              className="group relative flex flex-col items-center rounded-3xl transition-transform duration-300 ease-out hover:-translate-y-2 focus-visible:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#68744f] motion-reduce:transition-none"
+            >
               
               {/* Curved Connecting Arc Between Desktop Cards */}
               {index < steps.length - 1 && (
@@ -136,7 +140,7 @@ const HowItWorksSection = () => {
               </div>
 
               {/* Rounded Card Body */}
-              <div className="flex w-full flex-1 flex-col items-center rounded-3xl border border-[#efebe1] bg-white px-5 pt-18 pb-7 text-center shadow-[0_8px_28px_rgba(30,42,35,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(30,42,35,0.08)]">
+              <div className="flex w-full flex-1 flex-col items-center rounded-3xl border border-[#efebe1] bg-white px-5 pt-18 pb-7 text-center shadow-[0_8px_28px_rgba(30,42,35,0.04)] transition-shadow duration-300 group-hover:shadow-[0_14px_32px_rgba(30,42,35,0.08)] group-focus-visible:shadow-[0_14px_32px_rgba(30,42,35,0.08)]">
                 <h3 className="font-serif text-xl font-medium text-[#202b24] sm:text-2xl">
                   {step.title}
                 </h3>
