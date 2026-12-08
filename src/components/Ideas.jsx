@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import Wellnessstilllife from '../assets/images/Wellness still life.png'
 import Articlephotograph from '../assets/images/Article photograph.png'
 import Article from '../assets/images/Aritcle.png'
+import Softfocusleaves from '../assets/images/Soft focus leaves.png'
+
 
 
 const JournalSection = () => {
@@ -111,7 +113,7 @@ const JournalSection = () => {
       {/* Top-Right Subtle Botanical Leaf Accent */}
       <img
         src={leafAccent}
-        alt=""
+        alt="src/assets/images/Soft focus leaves.png"
         aria-hidden="true"
         className="pointer-events-none absolute -top-6 right-0 h-28 w-56 object-cover opacity-55 mix-blend-multiply sm:h-32 sm:w-72"
       />
