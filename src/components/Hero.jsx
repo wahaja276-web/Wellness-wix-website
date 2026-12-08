@@ -1,5 +1,9 @@
 import React from 'react';
 import image2 from '../assets/images/image 2.png';
+import leaf from '../assets/images/leaf.png';
+import sun from '../assets/images/sun.png';
+import lotusIcon from '../assets/images/Lotus icon.png';
+
 
 const Hero = () => {
   return (
@@ -118,7 +122,7 @@ const Hero = () => {
           <div className="flex flex-wrap items-center gap-5 sm:gap-7">
             <div className="flex items-center gap-2.5">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-black/25 text-[#d9e0d2] backdrop-blur-xs">
-              <img src="src/assets/images/leaf.png" alt="" />
+              <img src={leaf} alt="" className="h-6 w-6 object-contain" />
               </span>
               <span className="text-xs leading-tight text-[#ece8de]">
                 Holistic
@@ -129,7 +133,11 @@ const Hero = () => {
 
             <div className="flex items-center gap-2.5">
               <span className="flex h-10 w-10 shrink-0  items-center justify-center rounded-full border border-white/25 bg-black/25 text-[#d9e0d2] backdrop-blur-xs">
-               <img src="src/assets/images/Lotus icon.png" alt="" />
+                <img
+                  src={lotusIcon}
+                  alt=""
+                  className="h-6 w-6 object-contain"
+                />
               </span>
               <span className="text-xs leading-tight text-[#ece8de]">
                 Personalized
@@ -140,7 +148,7 @@ const Hero = () => {
 
             <div className="flex items-center gap-2.5">
               <span className="flex h-10 w-10 shrink-0  items-center justify-center rounded-full border border-white/25 bg-black/25 text-[#d9e0d2] backdrop-blur-xs">
-              <img src="src/assets/images/sun.png" alt="" />
+                <img src={sun} alt="" className="h-6 w-6 object-contain" />
               </span>
               <span className="text-xs leading-tight text-[#ece8de]">
                 A Healthier
