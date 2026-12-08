@@ -31,12 +31,40 @@ const Loader = ({ onComplete }) => {
       aria-live="polite"
     >
       <div className="flex w-full max-w-sm flex-col items-center text-center">
-        <div className="mb-8 grid size-40 place-items-center rounded-full bg-[black]/40 shadow-xl shadow-[#26332a]/15 opacity-100">
-          <img
-            src={lotusMark}
-            alt="Lumora lotus"
-            className="size-24 object-contain"
-          />
+        <div className="relative mb-8 grid size-40 place-items-center">
+          <svg
+            className="absolute inset-0 size-full -rotate-90"
+            viewBox="0 0 160 160"
+            aria-hidden="true"
+          >
+            <circle
+              cx="80"
+              cy="80"
+              r="72"
+              fill="none"
+              stroke="#ded9cc"
+              strokeWidth="4"
+            />
+            <circle
+              cx="80"
+              cy="80"
+              r="72"
+              fill="none"
+              stroke="orange"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeDasharray="452.39"
+              strokeDashoffset={452.39 - (452.39 * progress) / 100}
+              className="transition-[stroke-dashoffset] duration-150 ease-out"
+            />
+          </svg>
+          <div className="grid size-32 place-items-center rounded-full bg-black/40 shadow-xl shadow-[#26332a]/15">
+            <img
+              src={lotusMark}
+              alt="Lumora lotus"
+              className="size-24 object-contain"
+            />
+          </div>
         </div>
         <p className="font-serif text-lg tracking-[0.2em]">LUMORA</p>
         <p className="mt-2 text-sm text-[#817d70]">A moment for well-being</p>
